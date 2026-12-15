@@ -15,7 +15,7 @@ A milestone is complete only when its acceptance criteria have been checked agai
 **Scope:** Documentation structure only. No engine setup, source code, or gameplay implementation.
 
 **Acceptance criteria:**
-- [ ] Main archive guide exists.
+- PENDING: Main archive guide exists.
 - [ ] Recap, milestone, gameplay, mechanics, world, and ideas sections exist.
 - [ ] Archive rules and status vocabulary are documented.
 - [ ] Initial project state is recorded accurately.
