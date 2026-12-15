@@ -1,21 +1,19 @@
 # Vehicle Assets
 
-## pleccative_sedan_001
+## pleccative_car_simple_001
 
 - **Status:** BLOCKOUT
 - **Format:** GLB
-- **Role:** First low-poly civilian sedan exterior
+- **Role:** Simple civilian car placeholder
 - **Interior:** None
-- **Geometry:** 552 triangles
-- **Material batches:** 7
-- **File size:** 15,768 bytes
+- **Geometry:** 224 triangles
+- **Material groups:** 4
+- **File size:** 9,040 bytes
 - **Textures:** None
 - **Animation:** None
 - **Forward axis:** +X
 - **Up axis:** +Z
 
-This is a procedural blockout intended to validate the vehicle scale, exterior-only rule, and GLB loading path. It has a tapered body, sloped cabin and windshields, separate side-window surfaces, wheels, lamps, mirrors, and exterior trim.
+This replaces the rejected first sedan attempt. The new model intentionally uses a basic rectangular body, simple raised cabin, dark window blocks, four low-poly wheels, and minimal lights. It is a placeholder silhouette, not finished vehicle art.
 
-It is not final art and has not yet been reviewed in a live Three.js viewer. The generator is stored at tools/generate_sedan.py and requires Python plus trimesh and numpy.
-
-The model uses +X as its forward direction and +Z as its up direction. Confirm the game's world-axis convention before integrating it into gameplay.
+The generated file is currently distributed as a conversation download and is not yet committed as a binary in this repository.
