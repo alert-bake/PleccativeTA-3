@@ -39,5 +39,15 @@ jobs:
             echo "Kenney assets are already up to date."
           else
             git commit -m "Import curated Kenney city and vehicle assets"
-            git push
+            # Rebase on concurrent commits before pushing. Retry if another
+            # workflow updates main between the fetch and the push.
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push; then
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "Unable to push after three rebase attempts."
+            exit 1
           fi
