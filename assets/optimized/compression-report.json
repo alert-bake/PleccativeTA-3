@@ -1,15 +1,663 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T06:38:12.696705+00:00",
+  "generated_at": "2026-12-16T06:56:08.978392+00:00",
   "purpose": "web_download_size",
   "totals": {
-    "assets_processed": 2,
-    "original_bytes": 433436,
-    "final_bytes": 78772,
-    "saved_bytes": 354664,
-    "saved_percent": 81.83
+    "assets_processed": 38,
+    "original_bytes": 2608100,
+    "final_bytes": 568608,
+    "saved_bytes": 2039492,
+    "saved_percent": 78.2
   },
   "assets": [
+    {
+      "source": "assets/third-party/kenney/car-kit/Models/GLB format/hatchback-sports.glb",
+      "optimized": "assets/optimized/kenney/car-kit/Models/GLB format/hatchback-sports.glb",
+      "original_bytes": 197804,
+      "optimized_bytes": 30052,
+      "candidate_bytes": 30052,
+      "saved_bytes": 167752,
+      "saved_percent": 84.81,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/car-kit/Models/GLB format/sedan.glb",
+      "optimized": "assets/optimized/kenney/car-kit/Models/GLB format/sedan.glb",
+      "original_bytes": 172216,
+      "optimized_bytes": 29592,
+      "candidate_bytes": 29592,
+      "saved_bytes": 142624,
+      "saved_percent": 82.82,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/car-kit/Models/GLB format/suv.glb",
+      "optimized": "assets/optimized/kenney/car-kit/Models/GLB format/suv.glb",
+      "original_bytes": 207572,
+      "optimized_bytes": 34632,
+      "candidate_bytes": 34632,
+      "saved_bytes": 172940,
+      "saved_percent": 83.32,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/car-kit/Models/GLB format/taxi.glb",
+      "optimized": "assets/optimized/kenney/car-kit/Models/GLB format/taxi.glb",
+      "original_bytes": 175608,
+      "optimized_bytes": 30932,
+      "candidate_bytes": 30932,
+      "saved_bytes": 144676,
+      "saved_percent": 82.39,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/car-kit/Models/GLB format/van.glb",
+      "optimized": "assets/optimized/kenney/car-kit/Models/GLB format/van.glb",
+      "original_bytes": 175664,
+      "optimized_bytes": 30100,
+      "candidate_bytes": 30100,
+      "saved_bytes": 145564,
+      "saved_percent": 82.87,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-a.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/building-a.glb",
+      "original_bytes": 108936,
+      "optimized_bytes": 20276,
+      "candidate_bytes": 20276,
+      "saved_bytes": 88660,
+      "saved_percent": 81.39,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-c.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/building-c.glb",
+      "original_bytes": 102788,
+      "optimized_bytes": 19940,
+      "candidate_bytes": 19940,
+      "saved_bytes": 82848,
+      "saved_percent": 80.6,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
+      "original_bytes": 111336,
+      "optimized_bytes": 20828,
+      "candidate_bytes": 20828,
+      "saved_bytes": 90508,
+      "saved_percent": 81.29,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
+      "original_bytes": 138480,
+      "optimized_bytes": 24124,
+      "candidate_bytes": 24124,
+      "saved_bytes": 114356,
+      "saved_percent": 82.58,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-a.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-a.glb",
+      "original_bytes": 14340,
+      "optimized_bytes": 6820,
+      "candidate_bytes": 6820,
+      "saved_bytes": 7520,
+      "saved_percent": 52.44,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-b.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-b.glb",
+      "original_bytes": 16336,
+      "optimized_bytes": 7040,
+      "candidate_bytes": 7040,
+      "saved_bytes": 9296,
+      "saved_percent": 56.9,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-c.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-c.glb",
+      "original_bytes": 12284,
+      "optimized_bytes": 6556,
+      "candidate_bytes": 6556,
+      "saved_bytes": 5728,
+      "saved_percent": 46.63,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-d.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-d.glb",
+      "original_bytes": 8716,
+      "optimized_bytes": 5940,
+      "candidate_bytes": 5940,
+      "saved_bytes": 2776,
+      "saved_percent": 31.85,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-e.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-e.glb",
+      "original_bytes": 8240,
+      "optimized_bytes": 5976,
+      "candidate_bytes": 5976,
+      "saved_bytes": 2264,
+      "saved_percent": 27.48,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-f.glb",
+      "optimized": "assets/optimized/kenney/city-kit-commercial/Models/GLB format/low-detail-building-f.glb",
+      "original_bytes": 6932,
+      "optimized_bytes": 5636,
+      "candidate_bytes": 5636,
+      "saved_bytes": 1296,
+      "saved_percent": 18.7,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/chimney-basic.glb",
+      "optimized": "assets/optimized/kenney/city-kit-industrial/Models/GLB format/chimney-basic.glb",
+      "original_bytes": 9036,
+      "optimized_bytes": 6428,
+      "candidate_bytes": 6428,
+      "saved_bytes": 2608,
+      "saved_percent": 28.86,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-a.glb",
+      "optimized": "assets/optimized/kenney/city-kit-industrial/Models/GLB format/shipping-container-a.glb",
+      "original_bytes": 36624,
+      "optimized_bytes": 10972,
+      "candidate_bytes": 10972,
+      "saved_bytes": 25652,
+      "saved_percent": 70.04,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-b.glb",
+      "optimized": "assets/optimized/kenney/city-kit-industrial/Models/GLB format/shipping-container-b.glb",
+      "original_bytes": 37052,
+      "optimized_bytes": 10972,
+      "candidate_bytes": 10972,
+      "saved_bytes": 26080,
+      "saved_percent": 70.39,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-c.glb",
+      "optimized": "assets/optimized/kenney/city-kit-industrial/Models/GLB format/shipping-container-c.glb",
+      "original_bytes": 36620,
+      "optimized_bytes": 10972,
+      "candidate_bytes": 10972,
+      "saved_bytes": 25648,
+      "saved_percent": 70.04,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/water-tower.glb",
+      "optimized": "assets/optimized/kenney/city-kit-industrial/Models/GLB format/water-tower.glb",
+      "original_bytes": 93836,
+      "optimized_bytes": 18940,
+      "candidate_bytes": 18940,
+      "saved_bytes": 74896,
+      "saved_percent": 79.82,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/dumpster.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/dumpster.glb",
+      "original_bytes": 24400,
+      "optimized_bytes": 8364,
+      "candidate_bytes": 8364,
+      "saved_bytes": 16036,
+      "saved_percent": 65.72,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/light-square.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/light-square.glb",
+      "original_bytes": 6996,
+      "optimized_bytes": 5772,
+      "candidate_bytes": 5772,
+      "saved_bytes": 1224,
+      "saved_percent": 17.5,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-bend.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-bend.glb",
+      "original_bytes": 20164,
+      "optimized_bytes": 7452,
+      "candidate_bytes": 7452,
+      "saved_bytes": 12712,
+      "saved_percent": 63.04,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-crossing.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-crossing.glb",
+      "original_bytes": 8700,
+      "optimized_bytes": 5744,
+      "candidate_bytes": 5744,
+      "saved_bytes": 2956,
+      "saved_percent": 33.98,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-crossroad.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-crossroad.glb",
+      "original_bytes": 10084,
+      "optimized_bytes": 6088,
+      "candidate_bytes": 6088,
+      "saved_bytes": 3996,
+      "saved_percent": 39.63,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-intersection.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-intersection.glb",
+      "original_bytes": 7900,
+      "optimized_bytes": 5856,
+      "candidate_bytes": 5856,
+      "saved_bytes": 2044,
+      "saved_percent": 25.87,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-side.glb",
+      "optimized": null,
+      "original_bytes": 5272,
+      "optimized_bytes": 5272,
+      "candidate_bytes": 5492,
+      "saved_bytes": 0,
+      "saved_percent": 0.0,
+      "kept_optimized": false,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-sign-stop.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-sign-stop.glb",
+      "original_bytes": 10720,
+      "optimized_bytes": 6448,
+      "candidate_bytes": 6448,
+      "saved_bytes": 4272,
+      "saved_percent": 39.85,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-straight.glb",
+      "optimized": null,
+      "original_bytes": 5248,
+      "optimized_bytes": 5248,
+      "candidate_bytes": 5396,
+      "saved_bytes": 0,
+      "saved_percent": 0.0,
+      "kept_optimized": false,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/traffic-light.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/traffic-light.glb",
+      "original_bytes": 20344,
+      "optimized_bytes": 7832,
+      "candidate_bytes": 7832,
+      "saved_bytes": 12512,
+      "saved_percent": 61.5,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-a.glb",
+      "optimized": "assets/optimized/kenney/city-kit-suburban/Models/GLB format/building-type-a.glb",
+      "original_bytes": 98604,
+      "optimized_bytes": 20336,
+      "candidate_bytes": 20336,
+      "saved_bytes": 78268,
+      "saved_percent": 79.38,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-c.glb",
+      "optimized": "assets/optimized/kenney/city-kit-suburban/Models/GLB format/building-type-c.glb",
+      "original_bytes": 99592,
+      "optimized_bytes": 20088,
+      "candidate_bytes": 20088,
+      "saved_bytes": 79504,
+      "saved_percent": 79.83,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-h.glb",
+      "optimized": "assets/optimized/kenney/city-kit-suburban/Models/GLB format/building-type-h.glb",
+      "original_bytes": 65364,
+      "optimized_bytes": 15316,
+      "candidate_bytes": 15316,
+      "saved_bytes": 50048,
+      "saved_percent": 76.57,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-l.glb",
+      "optimized": "assets/optimized/kenney/city-kit-suburban/Models/GLB format/building-type-l.glb",
+      "original_bytes": 109232,
+      "optimized_bytes": 21668,
+      "candidate_bytes": 21668,
+      "saved_bytes": 87564,
+      "saved_percent": 80.16,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/tree-large.glb",
+      "optimized": null,
+      "original_bytes": 5812,
+      "optimized_bytes": 5812,
+      "candidate_bytes": 5900,
+      "saved_bytes": 0,
+      "saved_percent": 0.0,
+      "kept_optimized": false,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/tree-small.glb",
+      "optimized": null,
+      "original_bytes": 5812,
+      "optimized_bytes": 5812,
+      "candidate_bytes": 5896,
+      "saved_bytes": 0,
+      "saved_percent": 0.0,
+      "kept_optimized": false,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
     {
       "source": "assets/third-party/quaternius/buildings/1Story_Mat.glb",
       "optimized": "assets/optimized/quaternius/buildings/1Story_Mat.glb",
