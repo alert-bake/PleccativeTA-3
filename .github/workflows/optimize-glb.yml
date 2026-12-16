@@ -12,9 +12,11 @@ on:
 permissions:
   contents: write
 
+# Cancel stale builds when another asset import arrives. The newest build
+# always starts from the latest main commit and publishes the complete set.
 concurrency:
   group: optimize-glb-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   optimize:
@@ -50,6 +52,7 @@ jobs:
             echo "Optimized assets are already up to date."
           else
             git commit -m "Update optimized web assets"
+            git pull --rebase origin main
             git push
           fi
 
