@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T07:49:21.999542+00:00",
+  "generated_at": "2026-12-16T07:52:33.455268+00:00",
   "purpose": "web_download_size",
   "totals": {
-    "assets_processed": 41,
-    "original_bytes": 3214724,
-    "final_bytes": 669456,
-    "saved_bytes": 2545268,
-    "saved_percent": 79.18
+    "assets_processed": 43,
+    "original_bytes": 3344512,
+    "final_bytes": 693600,
+    "saved_bytes": 2650912,
+    "saved_percent": 79.26
   },
   "assets": [
     {
@@ -515,6 +515,24 @@
       }
     },
     {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-curve.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-curve.glb",
+      "original_bytes": 23912,
+      "optimized_bytes": 7772,
+      "candidate_bytes": 7772,
+      "saved_bytes": 16140,
+      "saved_percent": 67.5,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
       "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-intersection.glb",
       "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-intersection.glb",
       "original_bytes": 7900,
@@ -522,6 +540,24 @@
       "candidate_bytes": 5856,
       "saved_bytes": 2044,
       "saved_percent": 25.87,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-roundabout.glb",
+      "optimized": "assets/optimized/kenney/city-kit-roads/Models/GLB format/road-roundabout.glb",
+      "original_bytes": 105876,
+      "optimized_bytes": 16372,
+      "candidate_bytes": 16372,
+      "saved_bytes": 89504,
+      "saved_percent": 84.54,
       "kept_optimized": true,
       "validation": "passed",
       "settings": {
