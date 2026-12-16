@@ -1,0 +1,44 @@
+name: Optimize GLB assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "assets/third-party/**/*.glb"
+      - "tools/optimize_glb.py"
+      - ".github/workflows/optimize-glb.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install glTF Transform
+        run: npm install --global @gltf-transform/cli
+
+      - name: Optimize source GLB assets
+        run: python tools/optimize_glb.py
+
+      - name: Upload optimized assets and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pleccative-optimized-glb-assets
+          path: assets/optimized/
+          if-no-files-found: warn
+          compression-level: 0
