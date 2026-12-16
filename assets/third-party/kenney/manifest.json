@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "publisher": "Kenney",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mirror_repository": "https://github.com/eturner58/game-assets",
+  "packs": [
+    {
+      "id": "car-kit",
+      "official_page": "https://kenney.nl/assets/car-kit",
+      "license_file": "assets/third-party/kenney/car-kit/LICENSE.txt",
+      "license_bytes": 669,
+      "texture_file": "assets/third-party/kenney/car-kit/Models/GLB format/Textures/colormap.png",
+      "texture_bytes": 12371,
+      "models": [
+        {
+          "file": "assets/third-party/kenney/car-kit/Models/GLB format/sedan.glb",
+          "bytes": 172216,
+          "sha256": "b532ea7d2c59f7f6b22b138cf1955218a2c1898f1cea932af4d3fd563c3959b7",
+          "meshes": 5,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/car-kit/Models/GLB format/hatchback-sports.glb",
+          "bytes": 197804,
+          "sha256": "bd5c9d4c3b4bdd254a66b8426563a68b1487ae7a5076df3a2488e6ffed7be64f",
+          "meshes": 5,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/car-kit/Models/GLB format/suv.glb",
+          "bytes": 207572,
+          "sha256": "9df31f6e89e927a8176fc792aa125f0b19dc1ba29d2025bfef7c4f4d6ab1778a",
+          "meshes": 6,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/car-kit/Models/GLB format/taxi.glb",
+          "bytes": 175608,
+          "sha256": "3803539718ffd3b84b515dbce8ed6b489f1ff5be58edb1903d2c5db5c584bdc7",
+          "meshes": 5,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/car-kit/Models/GLB format/van.glb",
+          "bytes": 175664,
+          "sha256": "ed4ed56e8e5ed98db050af09ed2062b3b6bb7b93eab1e563cb6774b387b233a1",
+          "meshes": 5,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-kit-roads",
+      "official_page": "https://kenney.nl/assets/city-kit-roads",
+      "license_file": "assets/third-party/kenney/city-kit-roads/LICENSE.txt",
+      "license_bytes": 676,
+      "texture_file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/Textures/colormap.png",
+      "texture_bytes": 11428,
+      "models": [
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-straight.glb",
+          "bytes": 5248,
+          "sha256": "f8f744fb6fc96dedd5ad1f763b550166f2624a3757bf36b4b39969d2e7cacac5",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-crossroad.glb",
+          "bytes": 10084,
+          "sha256": "2dc52a28cf89ec88025a047c0f6fff4c643f16b0f50f0e9a1140f16230c28b12",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-bend.glb",
+          "bytes": 20164,
+          "sha256": "9752f63448c8e7a3d30ca2e0e1bb6784c5adb72b56a2b05667be8d546c1674bc",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-intersection.glb",
+          "bytes": 7900,
+          "sha256": "fdf4f213abe41ddfe2a7e798a0ef1c3de5b7a68143e21c44f1893985ec6aae58",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-crossing.glb",
+          "bytes": 8700,
+          "sha256": "eb8575335f77da513add4a5277a7b60cad4886c07966f024b15cf55e5966cde3",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-side.glb",
+          "bytes": 5272,
+          "sha256": "f5482c921a40719f89b1e7c0f6cc9d662b1f3a6149060e9b6bb543390fbdff66",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/traffic-light.glb",
+          "bytes": 20344,
+          "sha256": "6c9ee253b7370e1043168493b2e662b349484a0cdd02100cff04d9d8d1bd9abb",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/light-square.glb",
+          "bytes": 6996,
+          "sha256": "6230d136c8883d7f9bc1b86f0309077e452e26e5e1e587ef1b77abef3c5f047c",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/road-sign-stop.glb",
+          "bytes": 10720,
+          "sha256": "0991181f37171daf8d2501e436a688e46ea2bcebb5e27aa451640fcbaab107ef",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-roads/Models/GLB format/dumpster.glb",
+          "bytes": 24400,
+          "sha256": "d87d4a812567d0e8b91c545387d758aa18f7652eb8fc0aed2513a83abb988dd6",
+          "meshes": 3,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-kit-suburban",
+      "official_page": "https://kenney.nl/assets/city-kit-suburban",
+      "license_file": "assets/third-party/kenney/city-kit-suburban/LICENSE.txt",
+      "license_bytes": 679,
+      "texture_file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/Textures/colormap.png",
+      "texture_bytes": 11784,
+      "models": [
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-a.glb",
+          "bytes": 98604,
+          "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-c.glb",
+          "bytes": 99592,
+          "sha256": "86a69f30f1a09461283e158514945ae5cc9d56357b0ddc83a9a3f0eecd113591",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-h.glb",
+          "bytes": 65364,
+          "sha256": "b8b8eb7a50f85fa20b4862723e133157f553d69a0daad39b850ddbd2099ebb84",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/building-type-l.glb",
+          "bytes": 109232,
+          "sha256": "5f03bf2e65a3a795afc18f7e56a5da891908d59d937e660be8478b66905d2cee",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/tree-large.glb",
+          "bytes": 5812,
+          "sha256": "16d1f95c149bc727a953a473cf20bf21de9bf1a88747c4f9d2eeb4ac7d43e291",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-suburban/Models/GLB format/tree-small.glb",
+          "bytes": 5812,
+          "sha256": "5f63359e5f392609d7617cc98070855ca1ffd4f4b4bc3978a5ff56ece88a58d6",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-kit-commercial",
+      "official_page": "https://kenney.nl/assets/city-kit-commercial",
+      "license_file": "assets/third-party/kenney/city-kit-commercial/LICENSE.txt",
+      "license_bytes": 681,
+      "texture_file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/Textures/colormap.png",
+      "texture_bytes": 11002,
+      "models": [
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-a.glb",
+          "bytes": 108936,
+          "sha256": "5cf220f90ee3f21e7abe38055ca409a48aa8ef1d5ffab6e2deb99e5a5e1ed5e0",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-c.glb",
+          "bytes": 102788,
+          "sha256": "f6887608a95a165503561730252c30506938803731c6546efca12bd47b1666bd",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
+          "bytes": 111336,
+          "sha256": "d8339bbb75944ff91d1ec9a70ec6dead71bd98b94a42d3dd0fc1f3b107ddbe85",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
+          "bytes": 138480,
+          "sha256": "3a383e8a0a8819023d30b2aee1c6f40fa6bc28990227a306a86e531f36c6b8d5",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-a.glb",
+          "bytes": 14340,
+          "sha256": "c3986108805f0aa7e27e566f5052cb5e8d478417e267779e55ade583ea809a0a",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-b.glb",
+          "bytes": 16336,
+          "sha256": "ef2ab63731c38a469df7f993c26b0e8137746f90ac20ed9485d61f48aa50fbdb",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-c.glb",
+          "bytes": 12284,
+          "sha256": "91ea91b2399cbb94e9b2209e12823dc5b720affc7163f74e0cb8ee07faf62d85",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-d.glb",
+          "bytes": 8716,
+          "sha256": "cca2c05bba22e1e33c5aeb3c4746843b61235cc75cb2c0269e9e0755b276f121",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-e.glb",
+          "bytes": 8240,
+          "sha256": "48c9554b54c6a6089ebf7d8acd0186fe5936dfc1711cabebdd97ad918b340fba",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-commercial/Models/GLB format/low-detail-building-f.glb",
+          "bytes": 6932,
+          "sha256": "adc5b93981bb86aca9c7459e35920647039aa217d51705e445d4e699d2c54967",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-kit-industrial",
+      "official_page": "https://kenney.nl/assets/city-kit-industrial",
+      "license_file": "assets/third-party/kenney/city-kit-industrial/LICENSE.txt",
+      "license_bytes": 681,
+      "texture_file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/Textures/colormap.png",
+      "texture_bytes": 11986,
+      "models": [
+        {
+          "file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-a.glb",
+          "bytes": 36624,
+          "sha256": "7b2d5ca874c8e659ee6cfd1614f0470b70410b2ddc7620ac83b8954dedeb861d",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-b.glb",
+          "bytes": 37052,
+          "sha256": "290b3808149f8a9456ee96ff682fcf6a99f76adeac8e3b7b38234be434ea455c",
+          "meshes": 1,
+          "materials": 2,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/shipping-container-c.glb",
+          "bytes": 36620,
+          "sha256": "6a272420c37ccf4b354565d75c5d1fd889cd568297c215c681fcf11ef8c8ae13",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/water-tower.glb",
+          "bytes": 93836,
+          "sha256": "11ac7ae19f32ce889bfe7a9c8e78c8ce8c77b7a76b52fd4ffa439a022ea2ef40",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        },
+        {
+          "file": "assets/third-party/kenney/city-kit-industrial/Models/GLB format/chimney-basic.glb",
+          "bytes": 9036,
+          "sha256": "e677e15aa89365aaeca4809ed3b48ab113a169191f6cc77fa7bb0d3195597674",
+          "meshes": 1,
+          "materials": 1,
+          "external_images": [
+            "Textures/colormap.png"
+          ]
+        }
+      ]
+    }
+  ]
+}
