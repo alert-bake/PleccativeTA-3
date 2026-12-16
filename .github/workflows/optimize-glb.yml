@@ -10,7 +10,11 @@ on:
       - ".github/workflows/optimize-glb.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: optimize-glb-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   optimize:
@@ -18,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,13 +38,25 @@ jobs:
       - name: Install glTF Transform
         run: npm install --global @gltf-transform/cli
 
-      - name: Optimize source GLB assets
+      - name: Optimize and validate source GLB assets
         run: python tools/optimize_glb.py
+
+      - name: Commit optimized delivery assets and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/optimized/
+          if git diff --cached --quiet; then
+            echo "Optimized assets are already up to date."
+          else
+            git commit -m "Update optimized web assets"
+            git push
+          fi
 
       - name: Upload optimized assets and report
         uses: actions/upload-artifact@v4
         with:
           name: pleccative-optimized-glb-assets
           path: assets/optimized/
-          if-no-files-found: warn
+          if-no-files-found: error
           compression-level: 0
