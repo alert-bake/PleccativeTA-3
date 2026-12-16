@@ -1,42 +1,44 @@
-# Kenney 3D assets
+# Kenney assets used by PleccativeTA 3
 
-Curated non-weapon vehicle and city-environment assets for PleccativeTA 3.
+Curated vehicle and city environment GLB assets. These are prototype source assets,
+not a declaration that every item is already integrated into gameplay.
 
 ## Included packs
 
-| Pack | Selected content | Official source | License |
-|---|---|---|---|
-| Car Kit | Sedan, sports hatchback, SUV, taxi, van | https://kenney.nl/assets/car-kit | CC0 1.0 |
-| City Kit (Roads) | Road segments, intersections, crossing, traffic lights, signs, dumpster | https://kenney.nl/assets/city-kit-roads | CC0 1.0 |
-| City Kit (Suburban) | Four building variants and two trees | https://kenney.nl/assets/city-kit-suburban | CC0 1.0 |
-| City Kit (Commercial) | Commercial buildings, skyscrapers, six low-detail buildings | https://kenney.nl/assets/city-kit-commercial | CC0 1.0 |
-| City Kit (Industrial) | Shipping containers, water tower, chimney | https://kenney.nl/assets/city-kit-industrial | CC0 1.0 |
+| Pack | Selected contents | Licence |
+|---|---|---|
+| Car Kit | Sedan, sports hatchback, SUV, taxi, van, police car, ambulance, sports sedan | CC0 1.0 |
+| City Kit - Roads | Straight road, crossroad, bend, intersection, curve, roundabout, crossing, roadside, traffic light, streetlight, stop sign, dumpster | CC0 1.0 |
+| City Kit - Suburban | Four building variants and two trees | CC0 1.0 |
+| City Kit - Commercial | Six low-detail building variants and two skyscrapers | CC0 1.0 |
+| City Kit - Industrial | Three shipping containers, water tower, chimney | CC0 1.0 |
 
-Each pack's original Kenney `License.txt` is preserved as `LICENSE.txt`.
-The original relative model/texture directory layout is retained so GLB
-references such as `Textures/colormap.png` continue to resolve.
+Each pack directory contains the original Kenney `LICENSE.txt` and the matching
+`colormap.png` texture required by the GLB files.
 
-## Provenance
+## Provenance and redistribution
 
-The official Kenney pack pages were checked for their contents and CC0 licences.
-The Car Kit itch.io page's free download was also triggered. Individual GLB
-files and their pack licence files were retrieved from the public mirror
-repository below because the itch.io browser download was not exportable from
-the browser session:
+Official pack pages:
+- https://kenney.nl/assets/car-kit
+- https://kenney.nl/assets/city-kit-roads
+- https://kenney.nl/assets/city-kit-suburban
+- https://kenney.nl/assets/city-kit-commercial
+- https://kenney.nl/assets/city-kit-industrial
 
-https://github.com/eturner58/game-assets
+The original per-pack licence files identify Kenney as creator/distributor and
+state Creative Commons Zero (CC0 1.0), allowing personal, educational and
+commercial use. Attribution is not required; recommended credit:
+`Art by Kenney (kenney.nl) — CC0`.
 
-That mirror's `LICENSES.md` identifies its Kenney Game Assets collection as
-CC0 1.0 and redistributable. The original Kenney pack licences are included
-beside the files. This project includes only a curated subset, not the full
-mirror library.
+For file retrieval, the selected GLB and texture files were obtained from the
+public mirror https://github.com/eturner58/game-assets, which includes a
+Kenney Game Assets All-in-1 v3.9.0 collection. Original Kenney licence files
+are preserved here beside each selected pack. Only the listed files were copied,
+not the full mirror library.
 
 ## Optimization
 
-Original source files remain under `assets/third-party/kenney/`.
-The GLB optimization workflow generates smaller delivery copies under
-`assets/optimized/kenney/`. Runtime code should load those optimized copies
-after Three.js Meshopt decoder support is configured.
-
-The generated `manifest.json` records source pages, byte sizes, SHA-256 hashes,
-mesh/material counts, and external texture dependencies for every imported GLB.
+Original source assets live under `assets/third-party/kenney/`. The project's
+optimization workflow creates smaller validated web-delivery copies under
+`assets/optimized/`. Runtime loading should use those optimized copies after
+Three.js Meshopt decoder support is configured.
