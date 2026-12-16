@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-16T06:38:12.696705+00:00",
+  "purpose": "web_download_size",
+  "totals": {
+    "assets_processed": 2,
+    "original_bytes": 433436,
+    "final_bytes": 78772,
+    "saved_bytes": 354664,
+    "saved_percent": 81.83
+  },
+  "assets": [
+    {
+      "source": "assets/third-party/quaternius/buildings/1Story_Mat.glb",
+      "optimized": "assets/optimized/quaternius/buildings/1Story_Mat.glb",
+      "original_bytes": 191344,
+      "optimized_bytes": 35356,
+      "candidate_bytes": 35356,
+      "saved_bytes": 155988,
+      "saved_percent": 81.52,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    },
+    {
+      "source": "assets/third-party/quaternius/buildings/2Story_Mat.glb",
+      "optimized": "assets/optimized/quaternius/buildings/2Story_Mat.glb",
+      "original_bytes": 242092,
+      "optimized_bytes": 43416,
+      "candidate_bytes": 43416,
+      "saved_bytes": 198676,
+      "saved_percent": 82.07,
+      "kept_optimized": true,
+      "validation": "passed",
+      "settings": {
+        "geometry": "meshopt",
+        "meshopt_level": "high",
+        "texture_compression": "webp",
+        "max_texture_size": 1024,
+        "lossy_mesh_simplification": false
+      }
+    }
+  ]
+}
