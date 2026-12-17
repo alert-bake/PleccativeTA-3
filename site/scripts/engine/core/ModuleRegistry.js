@@ -10,13 +10,13 @@ export class ModuleRegistry {
       throw new TypeError("Every module needs a non-empty string id.");
     }
     if (this.#modules.has(module.id)) throw new Error(`Duplicate module id: ${module.id}`);
-    this.#modules.set(module.id, Object.freeze({
+    this.#modules.set(module.id, {
       id: module.id,
       dependencies: [...(module.dependencies ?? [])],
       initialize: module.initialize ?? (() => {}),
       update: module.update ?? (() => {}),
       dispose: module.dispose ?? (() => {})
-    }));
+    });
     return this;
   }
 
@@ -43,11 +43,11 @@ export class ModuleRegistry {
 
   async initializeAll(context) {
     this.#locked = true;
-    this.#ordered = this.#resolveOrder();
     try {
+      this.#ordered = this.#resolveOrder();
       for (const module of this.#ordered) {
-        await module.initialize(context);
         this.#initialized.push(module);
+        await module.initialize(context);
         context.events.emit("module:initialized", { id: module.id });
       }
     } catch (error) {
