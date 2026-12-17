@@ -7,8 +7,10 @@
   <meta name="description" content="Great Theft Automatic: Pleccative 3.">
   <title>PleccativeTA 3</title>
   <link rel="stylesheet" href="./styles/main-menu.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 </head>
 <body>
+  <div id="render-host" aria-hidden="true"></div>
   <main class="menu-shell" aria-label="Pleccative 3 main menu">
     <div class="menu-noise" aria-hidden="true"></div>
     <header class="brand">
@@ -67,5 +69,6 @@
   <section class="toast-region" id="toast-region" aria-label="Notifications" aria-live="polite" aria-relevant="additions"></section>
 
   <script type="module" src="./scripts/main-menu.js"></script>
+  <script type="module" src="./scripts/engine/bootstrap.js"></script>
 </body>
 </html>
