@@ -84,7 +84,7 @@ const ExamplePlugin = {
 window.PleccativePlugins.register(ExamplePlugin);
 ```
 
-Register plugins before `runtime.initialize()`. In the current bootstrap, add plugin imports and registration immediately before the initialization call. The public surface is:
+Register plugins before `runtime.initialize()`. `plugins/ExamplePlugin.js` is an opt-in working example. To enable it, import `ExamplePlugin` in `bootstrap.js` and call `runtime.registerPlugin(ExamplePlugin)` before the initialization call. It is deliberately not enabled by default. The public surface is:
 
 - `window.PleccativePlugins.apiVersion`
 - `window.PleccativePlugins.register(manifest)`
