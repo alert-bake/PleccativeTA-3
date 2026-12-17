@@ -6,16 +6,20 @@ Each milestone should state its ID and title, status, goal, scope, acceptance cr
 
 A milestone is complete only when its acceptance criteria have been checked against the actual repository or build. Plans and promises are not evidence.
 
-## M1 - Documentation Infrastructure
+## Milestone register
 
-**Status:** IN PROGRESS
+| ID | Milestone | Status | Depends on |
+| --- | --- | --- | --- |
+| [M000](M000.md) | Documentation Infrastructure | COMPLETE | None |
+| [M001](M001.md) | Three.js Foundation Prototype | PROPOSED | M000 |
+| [M002](M002.md) | Asset Preview and Validation Tools | PROPOSED | M001 |
 
-**Goal:** Establish the Vorpmemories planning archive and its rules.
+## Stage status
 
-**Scope:** Documentation structure only. No engine setup, source code, or gameplay implementation.
+**Stage 1 - Documentation Infrastructure: COMPLETE**
 
-**Acceptance criteria:**
-- PENDING: Main archive guide exists.
-- [ ] Recap, milestone, gameplay, mechanics, world, and ideas sections exist.
-- [ ] Archive rules and status vocabulary are documented.
-- [ ] Initial project state is recorded accurately.
+The archive structure, archive rules, status vocabulary, initial project state, and milestone records are present. This completion applies only to the documentation foundation. It does not mean the game runtime or gameplay has been implemented.
+
+**Next:** M001 - Three.js Foundation Prototype.
+
+Do not mark a milestone COMPLETE until its own acceptance criteria have been verified against the repository or a working build.
