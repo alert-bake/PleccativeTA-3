@@ -98,8 +98,9 @@ export class GameRuntime {
 
     try {
       this.modules.updateAll(deltaSeconds, this.context);
-      if (!this.renderPaused) this.rendering.render();
-      this.events.emit("runtime:frame", { deltaSeconds, time });
+      const rendered = !this.renderPaused;
+      if (rendered) this.rendering.render();
+      this.events.emit("runtime:frame", { deltaSeconds, time, rendered });
     } catch (error) {
       this.stop();
       this.events.emit("runtime:error", { error });
