@@ -4,12 +4,21 @@ export class ModuleRegistry {
   #ordered = [];
   #locked = false;
 
-  has(id) {\n    return this.#modules.has(id);\n  }\n\n  register(module) {
+  has(id) {
+    return this.#modules.has(id);
+  }
+
+  register(module) {
     if (this.#locked) throw new Error("Modules cannot be registered after runtime initialization.");
     if (!module || typeof module.id !== "string" || !module.id.trim()) {
       throw new TypeError("Every module needs a non-empty string id.");
     }
     if (this.#modules.has(module.id)) throw new Error(`Duplicate module id: ${module.id}`);
+    for (const method of ["initialize", "update", "dispose"]) {
+      if (module[method] !== undefined && typeof module[method] !== "function") {
+        throw new TypeError(`Module "${module.id}" has a non-function ${method} hook.`);
+      }
+    }
     this.#modules.set(module.id, {
       id: module.id,
       dependencies: [...(module.dependencies ?? [])],
