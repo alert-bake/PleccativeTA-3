@@ -7,12 +7,15 @@ A chronological record of meaningful changes to the planning archive.
 - Added the first browser-facing main menu with Play and Settings controls.
 - Added the reusable GameToastFramework with info, success, warning, and error variants, configurable duration, and dismissal.
 - Added Graphics and Debug settings tabs with Experimental Sky Existence, Kill Rendering, and Show FPS controls.
-- Added runtime event contracts for settings changes and FPS reporting; renderer-side behavior remains pending the Three.js runtime.
-- Reconciled milestone numbering: M000 is Documentation Infrastructure, M001 is the Three.js Foundation Prototype, and M002 is the Asset Preview and Validation Tools.
-- Marked M000 COMPLETE based on the presence of the archive structure, rules, status vocabulary, initial state, and milestone register.
-- Clarified that Stage 1 is complete while runtime implementation has not started.
-- Corrected M001's dependency to M000 and identified it as the next proposed milestone.
-- Added a session recap documenting the correction.
+- Added the first modular Three.js runtime: RenderInitialization, GameRuntime, EventBus, ModuleRegistry and dependency-ordered built-in modules.
+- Added a versioned, namespaced trusted-plugin API and an opt-in example plugin; this is not a sandbox or downloadable-mod security system.
+- Made Three.js loading dynamic so CDN/WebGL failures can be reported through GameToastFramework.
+- Connected Kill Rendering to the render pass while keeping runtime updates and the interface active.
+- Added measured render FPS, runtime tick FPS, draw-call, triangle, geometry and texture telemetry.
+- Added a rotating blockout marker as a visible render-loop proof.
+- Updated the Experimental Sky setting copy to reflect the now-existing prototype scene.
+- Updated M001 to IN PROGRESS and aligned its orientation requirements: phones landscape-only, tablets may use portrait or landscape.
+- Added renderer architecture and plugin API documentation. Browser/device execution remains unverified.
 
 ## 2026-12-16
 
