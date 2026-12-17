@@ -64,6 +64,7 @@ export class GameRuntime {
       });
 
       window.addEventListener("pleccative:setting-change", this._onSettings);
+      this.plugins.lock();
       await this.modules.initializeAll(this.context);
       this.events.emit("runtime:ready", {
         modules: this.modules.moduleIds,
