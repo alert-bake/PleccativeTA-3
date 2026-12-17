@@ -64,8 +64,9 @@ export class ModuleRegistry {
     for (const module of [...this.#initialized].reverse()) {
       try {
         await module.dispose(context);
-      } finally {
         context.events.emit("module:disposed", { id: module.id });
+      } catch (error) {
+        context.events.emit("module:dispose-error", { id: module.id, error });
       }
     }
     this.#initialized.length = 0;
