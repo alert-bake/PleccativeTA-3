@@ -14,6 +14,8 @@
 - **Forward axis:** +X
 - **Up axis:** +Z
 
-This replaces the rejected first sedan attempt. The new model intentionally uses a basic rectangular body, simple raised cabin, dark window blocks, four low-poly wheels, and minimal lights. It is a placeholder silhouette, not finished vehicle art.
+This is the current simple vehicle blockout. It intentionally uses a basic rectangular body, raised cabin, dark window blocks, four low-poly wheels, and minimal lights. It is a placeholder silhouette, not finished vehicle art.
 
-The generated file is currently distributed as a conversation download and is not yet committed as a binary in this repository.
+It supersedes the earlier, more detailed 552-triangle sedan attempt recorded in the changelog. The earlier attempt is not the current asset specification.
+
+The generated 224-triangle file is currently distributed as a conversation download and is not committed as a binary in this repository.
