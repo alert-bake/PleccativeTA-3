@@ -31,10 +31,16 @@ export class GameRuntime {
     this.maxDeltaSeconds = maxDeltaSeconds;
     this.running = false;
     this.renderPaused = false;
+    this.settings = {
+      experimentalSkyExistence: false,
+      killRendering: false,
+      showFps: false
+    };
     this.frameHandle = 0;
     this.previousTime = 0;
     this.context = null;
     this._onSettings = (event) => this.#applySetting(event.detail);
+    window.addEventListener("pleccative:setting-change", this._onSettings);
   }
 
   registerModule(module) {
@@ -60,10 +66,9 @@ export class GameRuntime {
         events: this.events,
         runtime: this,
         toast: this.toast,
-        getSettings: () => Object.freeze({ renderPaused: this.renderPaused })
+        getSettings: () => Object.freeze({ ...this.settings, renderPaused: this.renderPaused })
       });
 
-      window.addEventListener("pleccative:setting-change", this._onSettings);
       this.plugins.lock();
       await this.modules.initializeAll(this.context);
       this.events.emit("runtime:ready", {
@@ -115,6 +120,7 @@ export class GameRuntime {
   };
 
   #applySetting({ name, value } = {}) {
+    if (Object.hasOwn(this.settings, name)) this.settings[name] = value;
     if (name === "killRendering") {
       this.renderPaused = Boolean(value);
       this.events.emit("render:pause-change", { paused: this.renderPaused });
