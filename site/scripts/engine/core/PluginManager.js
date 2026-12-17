@@ -37,6 +37,9 @@ export class PluginManager {
       if (moduleIds.has(module.id) || this.#modules.has(module.id)) {
         throw new Error(`Duplicate module id: ${module.id}`);
       }
+      if (module.dependencies !== undefined && (!Array.isArray(module.dependencies) || module.dependencies.some((id) => typeof id !== "string"))) {
+        throw new TypeError(`Plugin module "${module.id}" dependencies must be an array of module IDs.`);
+      }
       moduleIds.add(module.id);
       for (const method of ["initialize", "update", "dispose"]) {
         if (module[method] !== undefined && typeof module[method] !== "function") {
