@@ -18,7 +18,8 @@ A chronological record of meaningful changes to the planning archive.
 - Added renderer architecture and plugin API documentation.
 - Captured setting changes during asynchronous renderer startup and applied the initial sky setting during module initialization.
 - Hardened module/plugin dependency validation and reverse-order cleanup; blockout-owned GPU resources are explicitly disposed.
-- Browser/device execution remains unverified.
+- Added the data-driven Starter District greybox map, with roads, sidewalks, instanced building bodies, roof caps, streetlights and a spawn marker.
+- Replaced the rotating platform scene in bootstrap with the modular world-map module; browser/device execution remains unverified.
 
 ## 2026-12-16
 
