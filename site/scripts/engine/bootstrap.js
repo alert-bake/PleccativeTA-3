@@ -20,6 +20,11 @@ window.PleccativeModules = Object.freeze({
   register: (module) => runtime.registerModule(module),
   list: () => [...runtime.modules.moduleIds]
 });
+window.PleccativePlugins = Object.freeze({
+  apiVersion: "1.0.0",
+  register: (plugin) => runtime.registerPlugin(plugin),
+  list: () => [...runtime.plugins.manifests]
+});
 
 try {
   await runtime.initialize();
