@@ -4,7 +4,7 @@ export const ExamplePlugin = {
   apiVersion: "1",
   modules: [{
     id: "pleccative.example-rotator.marker",
-    dependencies: ["pleccative.blockout-scene"],
+    dependencies: ["pleccative.world-map"],
 
     initialize({ THREE, scene }) {
       const geometry = new THREE.OctahedronGeometry(0.45, 0);
