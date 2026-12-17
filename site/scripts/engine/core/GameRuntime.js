@@ -55,6 +55,7 @@ export class GameRuntime {
 
   async initialize() {
     if (this.context) return this;
+    window.addEventListener("pleccative:setting-change", this._onSettings);
     try {
       await this.rendering.initialize();
       const { scene, camera, renderer, THREE } = this.rendering;
