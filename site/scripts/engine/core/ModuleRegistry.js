@@ -4,7 +4,7 @@ export class ModuleRegistry {
   #ordered = [];
   #locked = false;
 
-  register(module) {
+  has(id) {\n    return this.#modules.has(id);\n  }\n\n  register(module) {
     if (this.#locked) throw new Error("Modules cannot be registered after runtime initialization.");
     if (!module || typeof module.id !== "string" || !module.id.trim()) {
       throw new TypeError("Every module needs a non-empty string id.");
