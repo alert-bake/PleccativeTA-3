@@ -1,13 +1,34 @@
 import { EventBus } from "./EventBus.js";
 import { ModuleRegistry } from "./ModuleRegistry.js";
+import { PluginManager } from "./PluginManager.js";
 import { RenderInitialization } from "../render/RenderInitialization.js";
 
 export class GameRuntime {
-  constructor({ renderHost, toast = null, maxPixelRatio = 1.5 } = {}) {
+  constructor({
+    renderHost,
+    toast = null,
+    maxPixelRatio = 1.5,
+    rendererOptions,
+    cameraOptions,
+    rendererFactory,
+    sceneFactory,
+    cameraFactory,
+    maxDeltaSeconds = 0.1
+  } = {}) {
     this.events = new EventBus();
     this.modules = new ModuleRegistry();
-    this.rendering = new RenderInitialization({ host: renderHost, maxPixelRatio });
+    this.plugins = new PluginManager(this.modules);
+    this.rendering = new RenderInitialization({
+      host: renderHost,
+      maxPixelRatio,
+      rendererOptions,
+      cameraOptions,
+      rendererFactory,
+      sceneFactory,
+      cameraFactory
+    });
     this.toast = toast;
+    this.maxDeltaSeconds = maxDeltaSeconds;
     this.running = false;
     this.renderPaused = false;
     this.frameHandle = 0;
@@ -21,28 +42,37 @@ export class GameRuntime {
     return this;
   }
 
+  registerPlugin(plugin) {
+    this.plugins.register(plugin);
+    return this;
+  }
+
   async initialize() {
     if (this.context) return this;
-    this.rendering.initialize();
-    const { scene, camera, renderer } = this.rendering;
-    this.context = Object.freeze({
-      THREE: await import("three"),
-      scene,
-      camera,
-      renderer,
-      events: this.events,
-      runtime: this,
-      toast: this.toast,
-      getSettings: () => ({ renderPaused: this.renderPaused })
-    });
-
-    window.addEventListener("pleccative:setting-change", this._onSettings);
     try {
+      await this.rendering.initialize();
+      const { scene, camera, renderer, THREE } = this.rendering;
+      this.context = Object.freeze({
+        THREE,
+        scene,
+        camera,
+        renderer,
+        events: this.events,
+        runtime: this,
+        toast: this.toast,
+        getSettings: () => Object.freeze({ renderPaused: this.renderPaused })
+      });
+
+      window.addEventListener("pleccative:setting-change", this._onSettings);
       await this.modules.initializeAll(this.context);
-      this.events.emit("runtime:ready", { modules: this.modules.moduleIds });
+      this.events.emit("runtime:ready", {
+        modules: this.modules.moduleIds,
+        plugins: this.plugins.pluginIds
+      });
       return this;
     } catch (error) {
       window.removeEventListener("pleccative:setting-change", this._onSettings);
+      if (this.context) await this.modules.disposeAll(this.context);
       this.rendering.dispose();
       this.context = null;
       throw error;
@@ -59,7 +89,10 @@ export class GameRuntime {
 
   #frame = (time) => {
     if (!this.running) return;
-    const deltaSeconds = Math.min((time - this.previousTime) / 1000, 0.1);
+    const deltaSeconds = Math.min(
+      Math.max(0, (time - this.previousTime) / 1000),
+      this.maxDeltaSeconds
+    );
     this.previousTime = time;
 
     try {
@@ -69,7 +102,10 @@ export class GameRuntime {
     } catch (error) {
       this.stop();
       this.events.emit("runtime:error", { error });
-      this.toast?.error?.(error.message || "The runtime encountered an error.", { title: "RUNTIME ERROR" });
+      this.toast?.error?.(error.message || "The runtime encountered an error.", {
+        title: "RUNTIME ERROR",
+        duration: 0
+      });
       return;
     }
 
