@@ -1,0 +1,33 @@
+import { GameRuntime } from "./core/GameRuntime.js";
+import { BlockoutScene } from "./modules/BlockoutScene.js";
+import { ExperimentalSky } from "./modules/ExperimentalSky.js";
+import { FpsTelemetry } from "./modules/FpsTelemetry.js";
+import { gameToasts } from "../game-toast.js";
+
+const runtime = new GameRuntime({
+  renderHost: document.querySelector("#render-host"),
+  toast: gameToasts,
+  maxPixelRatio: 1.5
+});
+
+runtime
+  .registerModule(BlockoutScene)
+  .registerModule(ExperimentalSky)
+  .registerModule(FpsTelemetry);
+
+window.PleccativeRuntime = runtime;
+window.PleccativeModules = Object.freeze({
+  register: (module) => runtime.registerModule(module),
+  list: () => [...runtime.modules.moduleIds]
+});
+
+try {
+  await runtime.initialize();
+  runtime.start();
+} catch (error) {
+  console.error("Pleccative renderer initialization failed:", error);
+  gameToasts.error(error.message || "Could not initialize the 3D renderer.", {
+    title: "RENDER INITIALIZATION FAILED",
+    duration: 0
+  });
+}
