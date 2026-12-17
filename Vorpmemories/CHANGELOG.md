@@ -4,6 +4,10 @@ A chronological record of meaningful changes to the planning archive.
 
 ## 2026-12-17
 
+- Added the first browser-facing main menu with Play and Settings controls.
+- Added the reusable GameToastFramework with info, success, warning, and error variants, configurable duration, and dismissal.
+- Added Graphics and Debug settings tabs with Experimental Sky Existence, Kill Rendering, and Show FPS controls.
+- Added runtime event contracts for settings changes and FPS reporting; renderer-side behavior remains pending the Three.js runtime.
 - Reconciled milestone numbering: M000 is Documentation Infrastructure, M001 is the Three.js Foundation Prototype, and M002 is the Asset Preview and Validation Tools.
 - Marked M000 COMPLETE based on the presence of the archive structure, rules, status vocabulary, initial state, and milestone register.
 - Clarified that Stage 1 is complete while runtime implementation has not started.
