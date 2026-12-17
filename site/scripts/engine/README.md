@@ -107,7 +107,7 @@ Modules receive a frozen context containing:
 - `toast`: GameToastFramework instance when available.
 - `getSettings()`: a frozen snapshot of runtime render-pause state.
 
-Runtime events include `runtime:ready`, `runtime:frame`, `runtime:error`, `module:initialized`, `module:disposed`, `settings:change`, and `render:pause-change`.
+Runtime events include `runtime:ready`, `runtime:frame`, `runtime:stats`, `runtime:error`, `module:initialized`, `module:disposed`, `module:dispose-error`, `settings:change`, and `render:pause-change`. The browser also receives `pleccative:fps` and `pleccative:render-stats` events with measured FPS, draw calls, triangles, geometry count and texture count when supported by the renderer.
 
 ## Performance and ownership rules
 
