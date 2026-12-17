@@ -36,7 +36,16 @@ export const BlockoutScene = {
     if (this.marker) this.marker.rotation.y += deltaSeconds * 0.35;
   },
   dispose({ scene }) {
-    if (this.group) scene.remove(this.group);
+    if (this.group) {
+      this.group.traverse((object) => {
+        object.geometry?.dispose?.();
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : object.material ? [object.material] : [];
+        for (const material of materials) material.dispose?.();
+      });
+      scene.remove(this.group);
+    }
     this.group = null;
     this.marker = null;
   }
