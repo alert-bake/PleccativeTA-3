@@ -1,5 +1,5 @@
 import { GameRuntime } from "./core/GameRuntime.js";
-import { BlockoutScene } from "./modules/BlockoutScene.js";
+import { WorldMap } from "./modules/WorldMap.js";
 import { ExperimentalSky } from "./modules/ExperimentalSky.js";
 import { FpsTelemetry } from "./modules/FpsTelemetry.js";
 import { gameToasts } from "../game-toast.js";
@@ -7,11 +7,12 @@ import { gameToasts } from "../game-toast.js";
 const runtime = new GameRuntime({
   renderHost: document.querySelector("#render-host"),
   toast: gameToasts,
-  maxPixelRatio: 1.5
+  maxPixelRatio: 1.5,
+  cameraOptions: { far: 300 }
 });
 
 runtime
-  .registerModule(BlockoutScene)
+  .registerModule(WorldMap)
   .registerModule(ExperimentalSky)
   .registerModule(FpsTelemetry);
 
