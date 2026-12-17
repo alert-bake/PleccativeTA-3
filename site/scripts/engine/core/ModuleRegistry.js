@@ -14,6 +14,9 @@ export class ModuleRegistry {
       throw new TypeError("Every module needs a non-empty string id.");
     }
     if (this.#modules.has(module.id)) throw new Error(`Duplicate module id: ${module.id}`);
+    if (module.dependencies !== undefined && (!Array.isArray(module.dependencies) || module.dependencies.some((id) => typeof id !== "string"))) {
+      throw new TypeError(`Module "${module.id}" dependencies must be an array of module IDs.`);
+    }
     for (const method of ["initialize", "update", "dispose"]) {
       if (module[method] !== undefined && typeof module[method] !== "function") {
         throw new TypeError(`Module "${module.id}" has a non-function ${method} hook.`);
