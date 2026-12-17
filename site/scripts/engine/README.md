@@ -1,76 +1,120 @@
 # Pleccative Runtime Architecture
 
-The runtime is built from small ES modules. The menu does not own the renderer, and renderer failures do not prevent the menu from remaining usable.
+The runtime is a modular Three.js application. The menu and notification layer remain usable when WebGL initialization fails or scene rendering is paused.
 
-## Layout
+## Structure
 
-- `core/EventBus.js`: lightweight runtime event channel.
-- `core/ModuleRegistry.js`: module registration, dependency ordering, lifecycle and reverse-order disposal.
-- `core/GameRuntime.js`: frame loop, settings bridge, runtime lifecycle and render-pause behavior.
-- `render/RenderInitialization.js`: Three.js WebGL renderer, scene, camera, resize handling and cleanup.
+- `core/EventBus.js`: small typed-by-convention event channel.
+- `core/ModuleRegistry.js`: module identity, dependency ordering and lifecycle.
+- `core/PluginManager.js`: namespaced plugin manifests and API-version validation.
+- `core/GameRuntime.js`: frame loop, settings bridge, lifecycle and render-pause behavior.
+- `render/RenderInitialization.js`: configurable Three.js renderer, scene, camera, resizing and GPU cleanup.
 - `modules/`: built-in scene and feature modules.
-- `bootstrap.js`: composition root. This is where built-ins are registered and startup occurs.
+- `bootstrap.js`: composition root; registers built-ins and exposes the extension entry points.
 
-## Registering a module
+## RenderInitialization
 
-A module is a plain JavaScript object with a unique `id`. Lifecycle methods are optional.
+`RenderInitialization` accepts:
+
+- `host`: required canvas host element.
+- `maxPixelRatio`: device pixel ratio cap (default 1.5).
+- `rendererOptions`: options passed to `THREE.WebGLRenderer`.
+- `cameraOptions`: `fov`, `near`, `far`, `position`, and `lookAt`.
+- `rendererFactory`, `sceneFactory`, `cameraFactory`: optional async factories for replacing the defaults.
+
+Three.js is dynamically imported during initialization. A missing CDN connection or WebGL failure can therefore be caught by bootstrap and reported through GameToastFramework rather than silently killing the page module graph.
+
+## Module contract
+
+A module is a plain object with a unique ID. Lifecycle methods are optional.
 
 ```js
 export const ExampleModule = {
-  id: "my-mod.example",
+  id: "author.example-module",
   dependencies: ["pleccative.blockout-scene"],
 
   initialize(context) {
     const { THREE, scene, events, toast } = context;
-    // Create and attach this module's scene objects here.
     this.unsubscribe = events.on("runtime:frame", ({ deltaSeconds }) => {
-      // Keep per-frame work small.
+      // Keep per-frame work small and avoid temporary allocations.
     });
   },
 
   update(deltaSeconds, context) {
-    // Called once per runtime frame.
+    // Called once per active runtime frame.
   },
 
   dispose(context) {
     this.unsubscribe?.();
-    // Remove owned objects and dispose owned GPU resources.
+    // Remove owned objects and dispose resources owned by this module.
   }
 };
 ```
 
-Register before `runtime.initialize()`:
+Dependencies initialize first. Modules dispose in reverse initialization order. Missing dependencies, duplicate IDs, invalid hooks and dependency cycles fail initialization with a useful error. A module that begins initialization is included in rollback disposal if its initializer fails.
+
+## Plugin contract
+
+The initial extension API version is `1.0.0`. Plugins are trusted JavaScript modules, not sandboxed packages. A plugin manifest looks like this:
 
 ```js
-runtime.registerModule(ExampleModule);
+const ExamplePlugin = {
+  id: "author.example-pack",
+  version: "1.0.0",
+  apiVersion: "1",
+  modules: [{
+    id: "author.example-pack.marker",
+    dependencies: ["pleccative.blockout-scene"],
+    initialize({ THREE, scene }) {
+      const geometry = new THREE.SphereGeometry(0.35, 12, 8);
+      const material = new THREE.MeshStandardMaterial({ color: 0xffcc66 });
+      this.marker = new THREE.Mesh(geometry, material);
+      scene.add(this.marker);
+    },
+    dispose({ scene }) {
+      if (!this.marker) return;
+      scene.remove(this.marker);
+      this.marker.geometry.dispose();
+      this.marker.material.dispose();
+      this.marker = null;
+    }
+  }]
+};
+
+window.PleccativePlugins.register(ExamplePlugin);
 ```
 
-Modules may declare dependencies. Dependencies initialize first; disposal runs in reverse initialization order. Missing dependencies, duplicate IDs and dependency cycles fail initialization with a useful error.
+Register plugins before `runtime.initialize()`. In the current bootstrap, add plugin imports and registration immediately before the initialization call. The public surface is:
 
-## Context API
+- `window.PleccativePlugins.apiVersion`
+- `window.PleccativePlugins.register(manifest)`
+- `window.PleccativePlugins.list()`
+- `window.PleccativeRuntime`
+- `window.PleccativeModules.register(module)` for trusted first-party modules
 
-The module context provides:
+Plugin IDs must be namespaced (for example `author.example-pack`), and each module ID must begin with its plugin ID plus a dot. The manager rejects duplicate IDs and incompatible API major versions.
 
-- `THREE`: the Three.js module namespace.
+This API does not provide sandboxing, permissions, hot reload, dependency downloading or compatibility guarantees across future major versions. Do not load mods from untrusted sources. A downloadable mod format needs a separate manifest, permission model, signature/trust policy and compatibility rules before it is safe to support.
+
+## Runtime context
+
+Modules receive a frozen context containing:
+
+- `THREE`: Three.js namespace.
 - `scene`, `camera`, `renderer`: shared rendering primitives.
 - `events`: `on(type, callback)` and `emit(type, detail)`.
-- `runtime`: the owning GameRuntime.
+- `runtime`: owning GameRuntime.
 - `toast`: GameToastFramework instance when available.
-- `getSettings()`: runtime render-pause state snapshot.
+- `getSettings()`: a frozen snapshot of runtime render-pause state.
 
 Runtime events include `runtime:ready`, `runtime:frame`, `runtime:error`, `module:initialized`, `module:disposed`, `settings:change`, and `render:pause-change`.
 
-## Modding boundary
+## Performance and ownership rules
 
-This is an extension API, not a security sandbox. JavaScript modules execute with the same browser permissions as the game page. Only load modules from sources you trust. A future mod package/manifest format and permission model should be designed before supporting third-party downloads or untrusted mods.
-
-The first version intentionally does not promise hot reload, isolation, multiplayer compatibility or stable long-term API guarantees.
-
-## Performance rules
-
-- Modules should reuse geometry and materials.
-- Avoid allocating objects inside `update()`.
-- Dispose resources a module owns.
-- Use shared assets and instancing for repeated objects.
+- Reuse geometry and materials; use instancing for repeated objects.
+- Avoid allocations inside `update()`.
+- Dispose resources a module owns in its own `dispose()` hook.
+- The renderer performs a final scene traversal cleanup during shutdown.
 - Keep renderer pixel ratio capped for mobile.
-- `Kill Rendering` skips the scene render pass but keeps module updates and UI alive.
+- `Kill Rendering` skips the scene render pass but leaves module updates, settings, notifications and UI active.
+- The FPS module reports measured runtime FPS. It does not fabricate a value before frames have been measured.
