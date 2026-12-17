@@ -9,6 +9,8 @@ The runtime is a modular Three.js application. The menu and notification layer r
 - `core/PluginManager.js`: namespaced plugin manifests and API-version validation.
 - `core/GameRuntime.js`: frame loop, settings bridge, lifecycle and render-pause behavior.
 - `render/RenderInitialization.js`: configurable Three.js renderer, scene, camera, resizing and GPU cleanup.
+- `maps/StarterDistrict.js`: data-only definition for the first compact city blockout.
+- `modules/WorldMap.js`: builds the active map from its definition, using instancing for building bodies.
 - `modules/`: built-in scene and feature modules.
 - `bootstrap.js`: composition root; registers built-ins and exposes the extension entry points.
 
@@ -31,7 +33,7 @@ A module is a plain object with a unique ID. Lifecycle methods are optional.
 ```js
 export const ExampleModule = {
   id: "author.example-module",
-  dependencies: ["pleccative.blockout-scene"],
+  dependencies: ["pleccative.world-map"],
 
   initialize(context) {
     const { THREE, scene, events, toast } = context;
@@ -64,7 +66,7 @@ const ExamplePlugin = {
   apiVersion: "1",
   modules: [{
     id: "author.example-pack.marker",
-    dependencies: ["pleccative.blockout-scene"],
+    dependencies: ["pleccative.world-map"],
     initialize({ THREE, scene }) {
       const geometry = new THREE.SphereGeometry(0.35, 12, 8);
       const material = new THREE.MeshStandardMaterial({ color: 0xffcc66 });
@@ -118,3 +120,10 @@ Runtime events include `runtime:ready`, `runtime:frame`, `runtime:stats`, `runti
 - Keep renderer pixel ratio capped for mobile.
 - `Kill Rendering` skips the scene render pass but leaves module updates, settings, notifications and UI active.
 - The FPS module reports measured runtime FPS. It does not fabricate a value before frames have been measured.
+
+
+## Starter District map
+
+The first world definition lives in `maps/StarterDistrict.js`. It contains map bounds, ground and road settings, road-center coordinates, building descriptors, streetlight positions and a spawn coordinate. The renderer module in `modules/WorldMap.js` turns that data into Three.js objects. Building bodies are batched into an `InstancedMesh`; map content is not hardcoded into the renderer or runtime.
+
+This is a compact greybox test district, not a finished open world. It exists to establish scale, scene composition and a place for the camera/controller work. Replace the map definition or add another definition without rewriting the runtime. Browser rendering and mobile performance still need actual verification.
