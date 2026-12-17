@@ -8,9 +8,10 @@ This directory is the project's memory, not its implementation. It stores decisi
 
 - Repository: [PleccativeTA-3](https://github.com/alert-bake/PleccativeTA-3)
 - Game title: Great Theft Automatic: Pleccative 3
-- Current stage: Stage 1 - Documentation Infrastructure
+- Current stage: Stage 1 - Documentation Infrastructure (COMPLETE)
+- Next milestone: M001 - Three.js Foundation Prototype (PROPOSED)
 - Planned engine: Three.js
-- Implementation status: Not started. No gameplay or engine code belongs in this stage.
+- Implementation status: No gameplay or engine implementation has started.
 
 ## Directory guide
 
@@ -22,6 +23,8 @@ This directory is the project's memory, not its implementation. It stores decisi
 | MECHANICS/ | Rules and systems that define how the game works |
 | WORLD/ | Setting, locations, characters, and world details |
 | IDEAS/ | Unsorted concepts awaiting review |
+| DECISIONS/ | Accepted decisions and their history |
+| ASSETS/ | Asset conventions, metadata, and review status |
 | CHANGELOG.md | Historical changes to this planning archive |
 
 ## Archive rules
@@ -33,11 +36,13 @@ This directory is the project's memory, not its implementation. It stores decisi
 5. Revise transparently. If a decision changes, update the relevant document and note the change in the changelog.
 6. Keep gameplay, mechanics, worldbuilding, and loose ideas in their separate sections. Cross-link related documents instead of duplicating entire sections.
 
-## Current milestone
+## Milestone sequence
 
-**M1 - Documentation Infrastructure**
+- **M000 - Documentation Infrastructure:** COMPLETE. Establishes the planning archive and its rules.
+- **M001 - Three.js Foundation Prototype:** PROPOSED. First runtime and rendering proof.
+- **M002 - Asset Preview and Validation Tools:** PROPOSED. Depends on M001.
 
-Establish this archive and its organizational rules. No gameplay implementation is included.
+See [MILESTONES/README.md](MILESTONES/README.md) for the milestone register.
 
 ## Status vocabulary
 
