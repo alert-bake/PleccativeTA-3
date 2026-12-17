@@ -30,9 +30,14 @@ export const BlockoutScene = {
     scene.add(keyLight);
     scene.add(group);
     this.group = group;
+    this.marker = marker;
+  },
+  update(deltaSeconds) {
+    if (this.marker) this.marker.rotation.y += deltaSeconds * 0.35;
   },
   dispose({ scene }) {
     if (this.group) scene.remove(this.group);
     this.group = null;
+    this.marker = null;
   }
 };
