@@ -67,8 +67,8 @@ for (const [selector, key] of controls) {
     }
     if (key === "experimentalSkyExistence") {
       gameToasts.info(settings.experimentalSkyExistence
-        ? "Experimental sky existence enabled. It will take effect when a scene renderer is connected."
-        : "Experimental sky existence disabled.", { title: "GRAPHICS SETTING" });
+        ? "Experimental sky background and fog enabled."
+        : "Experimental sky background and fog disabled.", { title: "GRAPHICS SETTING" });
     }
   });
 }
