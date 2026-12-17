@@ -1,6 +1,6 @@
 export const ExperimentalSky = {
   id: "pleccative.experimental-sky",
-  initialize({ THREE, scene, events }) {
+  initialize({ THREE, scene, events, getSettings }) {
     this.scene = scene;
     this.THREE = THREE;
     this.enabled = false;
@@ -13,6 +13,7 @@ export const ExperimentalSky = {
       scene.fog = this.enabled ? new THREE.Fog(0x728eae, 35, 150) : this.previousFog;
     };
     this.unsubscribe = events.on("settings:change", this.apply);
+    this.apply({ name: "experimentalSkyExistence", value: getSettings().experimentalSkyExistence });
   },
   dispose() {
     this.unsubscribe?.();
