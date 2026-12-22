@@ -9,6 +9,7 @@ export const DebugBirdPlayerController = {
     this.buttons = new Set();
     this.pointer = null;
     this.pointerTarget = null;
+    camera.rotation.order = "YXZ";
     this.yaw = camera.rotation.y;
     this.pitch = camera.rotation.x;
     this.speed = 18;
