@@ -61,10 +61,18 @@ function applyDeviceProfile(profile, { requestLock = false } = {}) {
   $("#device-status").textContent = `${profile.toUpperCase()} PROFILE · ${controls.orientation.toUpperCase()} · ${controls.input.toUpperCase()} CONTROLS`;
   try { localStorage.setItem(PROFILE_KEY, profile); } catch { /* Profile still applies for this session. */ }
 
-  if (requestLock && screen.orientation?.lock) {
-    screen.orientation.lock(controls.orientation).catch(() => {
-      gameToasts.info("This browser does not allow orientation locking here. Use the device rotation setting; the game layout will still adapt.", { title: "ORIENTATION FALLBACK" });
-    });
+  if (requestLock) {
+    try {
+      if (typeof screen.orientation?.lock === "function") {
+        Promise.resolve(screen.orientation.lock(controls.orientation)).catch(() => {
+          gameToasts.info("This browser rejected orientation locking. Rotate the device manually; the game remains usable.", { title: "ORIENTATION FALLBACK" });
+        });
+      } else {
+        gameToasts.info("This browser does not support orientation locking. Rotate the device manually; the game remains usable.", { title: "ORIENTATION FALLBACK" });
+      }
+    } catch {
+      gameToasts.info("Orientation locking is unavailable here. Rotate the device manually; the game remains usable.", { title: "ORIENTATION FALLBACK" });
+    }
   }
   window.dispatchEvent(new CustomEvent("pleccative:device-profile-change", {
     detail: { profile, controls, overrides: { ...(controlOverrides[profile] || {}) } }
