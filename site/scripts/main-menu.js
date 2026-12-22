@@ -5,9 +5,9 @@ const settings = { experimentalSkyExistence: false, killRendering: false, showFp
 const PROFILE_KEY = "pleccative.device-profile.v1";
 const CONTROL_KEY = "pleccative.control-overrides.v1";
 const profiles = {
-  phone: { orientation: "landscape", input: "touch", scale: "compact" },
-  tablet: { orientation: "landscape", input: "touch", scale: "expanded" },
-  computer: { orientation: "landscape", input: "keyboard", scale: "desktop" }
+  phone: { orientation: "landscape", input: "touch", scale: "compact", buttonLayout: { moveLeft: "12px", moveBottom: "14px", heightRight: "12px", heightBottom: "14px" } },
+  tablet: { orientation: "landscape", input: "touch", scale: "expanded", buttonLayout: { moveLeft: "24px", moveBottom: "24px", heightRight: "24px", heightBottom: "24px" } },
+  computer: { orientation: "landscape", input: "keyboard", scale: "desktop", buttonLayout: null }
 };
 const menuShell = $("#menu-shell");
 const settingsOverlay = $("#settings-overlay");
@@ -51,6 +51,10 @@ function applyDeviceProfile(profile, { requestLock = false } = {}) {
   document.documentElement.dataset.inputMode = controls.input;
   document.documentElement.dataset.controlScale = controls.scale;
   touchControls.hidden = controls.input !== "touch" || !document.body.classList.contains("is-playing");
+  const layout = controls.buttonLayout || {};
+  for (const [key, value] of Object.entries(layout)) {
+    touchControls.style.setProperty(`--touch-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`, value);
+  }
   for (const button of document.querySelectorAll("[data-device-profile]")) {
     button.setAttribute("aria-pressed", String(button.dataset.deviceProfile === profile));
   }
