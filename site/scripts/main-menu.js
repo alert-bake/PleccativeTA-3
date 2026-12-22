@@ -1,15 +1,27 @@
 import { gameToasts } from "./game-toast.js";
 
 const $ = (selector) => document.querySelector(selector);
-const settings = {
-  experimentalSkyExistence: false,
-  killRendering: false,
-  showFps: false
+const settings = { experimentalSkyExistence: false, killRendering: false, showFps: false };
+const PROFILE_KEY = "pleccative.device-profile.v1";
+const CONTROL_KEY = "pleccative.control-overrides.v1";
+const profiles = {
+  phone: { orientation: "landscape", input: "touch", scale: "compact" },
+  tablet: { orientation: "landscape", input: "touch", scale: "expanded" },
+  computer: { orientation: "landscape", input: "keyboard", scale: "desktop" }
 };
-
+const menuShell = $("#menu-shell");
 const settingsOverlay = $("#settings-overlay");
 const fpsCounter = $("#fps-counter");
 const fpsValue = $("#fps-value");
+const touchControls = $("#touch-controls");
+let activeProfile = "phone";
+let controlOverrides = {};
+
+try {
+  const stored = localStorage.getItem(PROFILE_KEY);
+  if (Object.hasOwn(profiles, stored)) activeProfile = stored;
+  controlOverrides = JSON.parse(localStorage.getItem(CONTROL_KEY) || "{}") || {};
+} catch { /* Storage can be unavailable; in-memory defaults remain usable. */ }
 
 function publishSetting(name, value) {
   window.dispatchEvent(new CustomEvent("pleccative:setting-change", {
@@ -18,23 +30,67 @@ function publishSetting(name, value) {
 }
 
 function setTab(tab) {
-  const graphics = tab === "graphics";
-  $("#graphics-tab").classList.toggle("active", graphics);
-  $("#debug-tab").classList.toggle("active", !graphics);
-  $("#graphics-tab").setAttribute("aria-selected", String(graphics));
-  $("#debug-tab").setAttribute("aria-selected", String(!graphics));
-  $("#graphics-panel").hidden = !graphics;
-  $("#debug-panel").hidden = graphics;
+  for (const name of ["graphics", "device", "debug"]) {
+    const selected = name === tab;
+    $(`#${name}-tab`).classList.toggle("active", selected);
+    $(`#${name}-tab`).setAttribute("aria-selected", String(selected));
+    $(`#${name}-panel`).hidden = !selected;
+  }
+}
+
+function resolveControls(profile) {
+  const defaults = profiles[profile];
+  return Object.freeze({ ...defaults, ...(controlOverrides[profile] || {}) });
+}
+
+function applyDeviceProfile(profile, { requestLock = false } = {}) {
+  if (!Object.hasOwn(profiles, profile)) return;
+  activeProfile = profile;
+  document.documentElement.dataset.deviceProfile = profile;
+  const controls = resolveControls(profile);
+  document.documentElement.dataset.inputMode = controls.input;
+  document.documentElement.dataset.controlScale = controls.scale;
+  touchControls.hidden = controls.input !== "touch";
+  for (const button of document.querySelectorAll("[data-device-profile]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.deviceProfile === profile));
+  }
+  $("#device-status").textContent = `${profile.toUpperCase()} PROFILE · ${controls.orientation.toUpperCase()} · ${controls.input.toUpperCase()} CONTROLS`;
+  try { localStorage.setItem(PROFILE_KEY, profile); } catch { /* Profile still applies for this session. */ }
+
+  if (requestLock && screen.orientation?.lock) {
+    screen.orientation.lock(controls.orientation).catch(() => {
+      gameToasts.info("This browser does not allow orientation locking here. Use the device rotation setting; the game layout will still adapt.", { title: "ORIENTATION FALLBACK" });
+    });
+  }
+  window.dispatchEvent(new CustomEvent("pleccative:device-profile-change", {
+    detail: { profile, controls, overrides: { ...(controlOverrides[profile] || {}) } }
+  }));
+}
+
+function setControlOverride(profile, patch) {
+  if (!Object.hasOwn(profiles, profile) || !patch || typeof patch !== "object") return false;
+  controlOverrides[profile] = { ...(controlOverrides[profile] || {}), ...patch };
+  try { localStorage.setItem(CONTROL_KEY, JSON.stringify(controlOverrides)); } catch { /* In-memory override remains active. */ }
+  if (profile === activeProfile) applyDeviceProfile(profile);
+  return true;
 }
 
 $("#play-button").addEventListener("click", () => {
-  gameToasts.info("The game is not playable yet. The foundation prototype is still being built.", {
-    title: "NOT AVAILABLE"
-  });
+  settingsOverlay.hidden = true;
+  menuShell.hidden = true;
+  $("#exit-game-button").hidden = false;
+  document.body.classList.add("is-playing");
+  window.dispatchEvent(new CustomEvent("pleccative:game-start"));
 });
-
+$("#exit-game-button").addEventListener("click", () => {
+  window.dispatchEvent(new CustomEvent("pleccative:game-stop"));
+  document.body.classList.remove("is-playing");
+  menuShell.hidden = false;
+  $("#exit-game-button").hidden = true;
+});
 $("#settings-button").addEventListener("click", () => {
   settingsOverlay.hidden = false;
+  setTab("graphics");
   $("#graphics-tab").focus();
 });
 $("#close-settings").addEventListener("click", () => { settingsOverlay.hidden = true; });
@@ -43,38 +99,35 @@ settingsOverlay.addEventListener("click", (event) => {
 });
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !settingsOverlay.hidden) settingsOverlay.hidden = true;
+  else if (event.key === "Escape" && document.body.classList.contains("is-playing")) $("#exit-game-button").click();
 });
 
-$("#graphics-tab").addEventListener("click", () => setTab("graphics"));
-$("#debug-tab").addEventListener("click", () => setTab("debug"));
+for (const tab of ["graphics", "device", "debug"]) {
+  $(`#${tab}-tab`).addEventListener("click", () => setTab(tab));
+}
+for (const button of document.querySelectorAll("[data-device-profile]")) {
+  button.addEventListener("click", () => applyDeviceProfile(button.dataset.deviceProfile, { requestLock: true }));
+}
 
 const controls = [
   ["#sky-toggle", "experimentalSkyExistence"],
   ["#kill-rendering-toggle", "killRendering"],
   ["#fps-toggle", "showFps"]
 ];
-
 for (const [selector, key] of controls) {
   $(selector).addEventListener("change", (event) => {
     settings[key] = event.currentTarget.checked;
     publishSetting(key, settings[key]);
-
     if (key === "showFps") fpsCounter.hidden = !settings.showFps;
-    if (key === "killRendering") {
-      gameToasts.warning(settings.killRendering
-        ? "Scene rendering has been paused. The interface remains active."
-        : "Scene rendering has been resumed.", { title: "RENDER STATE" });
-    }
-    if (key === "experimentalSkyExistence") {
-      gameToasts.info(settings.experimentalSkyExistence
-        ? "Experimental sky background and fog enabled."
-        : "Experimental sky background and fog disabled.", { title: "GRAPHICS SETTING" });
-    }
+    if (key === "killRendering") gameToasts.warning(settings.killRendering
+      ? "Scene rendering has been paused. The interface remains active."
+      : "Scene rendering has been resumed.", { title: "RENDER STATE" });
+    if (key === "experimentalSkyExistence") gameToasts.info(settings.experimentalSkyExistence
+      ? "Experimental sky background and fog enabled."
+      : "Experimental sky background and fog disabled.", { title: "GRAPHICS SETTING" });
   });
 }
 
-// Runtime integration contract: the renderer listens for setting-change events.
-// It reports measured FPS through pleccative:fps. No fake FPS value is displayed.
 window.addEventListener("pleccative:fps", (event) => {
   const value = Number(event.detail?.fps);
   fpsValue.textContent = Number.isFinite(value) && value >= 0 ? String(Math.round(value)) : "--";
@@ -82,7 +135,18 @@ window.addEventListener("pleccative:fps", (event) => {
 
 window.PleccativeMenu = Object.freeze({
   getSettings: () => ({ ...settings }),
-  isRenderingPaused: () => settings.killRendering
+  isRenderingPaused: () => settings.killRendering,
+  getDeviceProfile: () => activeProfile,
+  getControls: () => resolveControls(activeProfile),
+  setControlOverride,
+  clearControlOverride: (profile) => {
+    if (!Object.hasOwn(profiles, profile)) return false;
+    delete controlOverrides[profile];
+    try { localStorage.setItem(CONTROL_KEY, JSON.stringify(controlOverrides)); } catch {}
+    if (profile === activeProfile) applyDeviceProfile(profile);
+    return true;
+  }
 });
 
+applyDeviceProfile(activeProfile);
 setTab("graphics");
