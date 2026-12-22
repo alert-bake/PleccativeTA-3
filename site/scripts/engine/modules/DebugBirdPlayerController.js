@@ -25,6 +25,7 @@ export const DebugBirdPlayerController = {
       this.keys.clear();
       this.buttons.clear();
       this.pointer = null;
+      this.pointerTarget = null;
     };
     this.onKeyDown = (event) => {
       if (!this.active) return;
@@ -35,7 +36,7 @@ export const DebugBirdPlayerController = {
       }
     };
     this.onKeyUp = (event) => this.keys.delete(event.key.toLowerCase());
-    this.onBlur = () => { this.keys.clear(); this.buttons.clear(); this.pointer = null; };
+    this.onBlur = () => { this.keys.clear(); this.buttons.clear(); this.pointer = null; this.pointerTarget = null; };
     this.onPointerDown = (event) => {
       if (!this.active || event.target.closest?.("button")) return;
       this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -80,7 +81,7 @@ export const DebugBirdPlayerController = {
     document.querySelector("#touch-controls")?.addEventListener("pointerup", this.onTouchUp);
     document.querySelector("#touch-controls")?.addEventListener("pointercancel", this.onTouchUp);
     document.querySelector("#touch-controls")?.addEventListener("lostpointercapture", this.onTouchUp);
-    this.#applyRotation();
+    this.applyRotation();
   },
 
   applyRotation() {
