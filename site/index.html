@@ -11,27 +11,17 @@
 </head>
 <body>
   <div id="render-host" aria-hidden="true"></div>
-  <section class="orientation-lock" role="status" aria-live="polite">
-    <div class="orientation-lock-card">
-      <span class="orientation-icon" aria-hidden="true">↻</span>
-      <p class="eyebrow">DISPLAY ORIENTATION</p>
-      <h2>ROTATE YOUR DEVICE</h2>
-      <p>Pleccative 3 is designed for landscape play. Turn your phone sideways to continue.</p>
-    </div>
-  </section>
-  <main class="menu-shell" aria-label="Pleccative 3 main menu">
+  <main class="menu-shell" id="menu-shell" aria-label="Pleccative 3 main menu">
     <div class="menu-noise" aria-hidden="true"></div>
     <header class="brand">
       <p class="eyebrow">A game project by Nitrous</p>
       <h1>GREAT THEFT<br><span>AUTOMATIC</span></h1>
       <p class="edition">PLECCATIVE <b>3</b></p>
     </header>
-
     <nav class="main-actions" aria-label="Main menu">
       <button class="menu-button menu-button-primary" id="play-button" type="button">PLAY <span>→</span></button>
       <button class="menu-button" id="settings-button" type="button">SETTINGS <span>＋</span></button>
     </nav>
-
     <footer class="menu-footer">
       <span>BUILD 0.0.1 · PRE-ALPHA</span>
       <span>THIRD OPTION. ALWAYS.</span>
@@ -47,6 +37,7 @@
       <div class="settings-layout">
         <div class="settings-tabs" role="tablist" aria-label="Settings categories">
           <button class="tab-button active" id="graphics-tab" type="button" role="tab" aria-selected="true" aria-controls="graphics-panel">GRAPHICS</button>
+          <button class="tab-button" id="device-tab" type="button" role="tab" aria-selected="false" aria-controls="device-panel">DEVICE</button>
           <button class="tab-button" id="debug-tab" type="button" role="tab" aria-selected="false" aria-controls="debug-panel">DEBUG</button>
         </div>
         <div class="settings-content">
@@ -56,6 +47,26 @@
               <span><strong>Experimental Sky Existence</strong><small>Enable the experimental background and fog in the prototype scene.</small></span>
               <input class="switch" id="sky-toggle" type="checkbox">
             </label>
+          </section>
+          <section id="device-panel" role="tabpanel" aria-labelledby="device-tab" hidden>
+            <p class="section-kicker">DEVICE PROFILE</p>
+            <p class="device-description">Choose the layout explicitly. Pleccative will not guess what kind of screen you own.</p>
+            <div class="device-options" role="group" aria-label="Device profile">
+              <button class="device-option" type="button" data-device-profile="phone" aria-pressed="false">
+                <img src="./assets/icons/lucide/smartphone.svg" alt="" width="30" height="30">
+                <strong>PHONE</strong><small>Compact touch layout</small>
+              </button>
+              <button class="device-option" type="button" data-device-profile="tablet" aria-pressed="false">
+                <img src="./assets/icons/lucide/tablet.svg" alt="" width="30" height="30">
+                <strong>TABLET</strong><small>Expanded touch layout</small>
+              </button>
+              <button class="device-option" type="button" data-device-profile="computer" aria-pressed="false">
+                <img src="./assets/icons/lucide/monitor.svg" alt="" width="30" height="30">
+                <strong>COMPUTER</strong><small>Keyboard and mouse</small>
+              </button>
+            </div>
+            <p class="device-status" id="device-status" aria-live="polite"></p>
+            <p class="device-note">Gameplay uses landscape orientation. The browser may reject orientation locking; the game keeps a readable fallback instead of hiding the entire interface.</p>
           </section>
           <section id="debug-panel" role="tabpanel" aria-labelledby="debug-tab" hidden>
             <p class="section-kicker">DIAGNOSTICS</p>
@@ -73,6 +84,15 @@
     </div>
   </section>
 
+  <button class="exit-game-button" id="exit-game-button" type="button" hidden>EXIT TO MENU</button>
+  <div class="touch-controls" id="touch-controls" aria-label="Flying camera controls" hidden>
+    <div class="touch-move-pad" aria-label="Movement">
+      <button type="button" data-move="forward" aria-label="Move forward">↑</button>
+      <div><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="back" aria-label="Move backward">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div>
+    </div>
+    <div class="touch-height-pad"><button type="button" data-move="up" aria-label="Fly upward">＋</button><button type="button" data-move="down" aria-label="Fly downward">−</button></div>
+    <p>DRAG THE SCENE TO LOOK AROUND</p>
+  </div>
   <output class="fps-counter" id="fps-counter" aria-live="off" hidden>FPS <b id="fps-value">--</b></output>
   <section class="toast-region" id="toast-region" aria-label="Notifications" aria-live="polite" aria-relevant="additions"></section>
 
