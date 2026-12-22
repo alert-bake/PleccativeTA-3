@@ -2,6 +2,7 @@ import { GameRuntime } from "./core/GameRuntime.js";
 import { WorldMap } from "./modules/WorldMap.js";
 import { ExperimentalSky } from "./modules/ExperimentalSky.js";
 import { FpsTelemetry } from "./modules/FpsTelemetry.js";
+import { DebugBirdPlayerController } from "./modules/DebugBirdPlayerController.js";
 import { gameToasts } from "../game-toast.js";
 
 const runtime = new GameRuntime({
@@ -13,6 +14,7 @@ const runtime = new GameRuntime({
 
 runtime
   .registerModule(WorldMap)
+  .registerModule(DebugBirdPlayerController)
   .registerModule(ExperimentalSky)
   .registerModule(FpsTelemetry);
 
