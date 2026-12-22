@@ -73,7 +73,18 @@ function applyDeviceProfile(profile, { requestLock = false } = {}) {
 
 function setControlOverride(profile, patch) {
   if (!Object.hasOwn(profiles, profile) || !patch || typeof patch !== "object") return false;
-  controlOverrides[profile] = { ...(controlOverrides[profile] || {}), ...patch };
+  const previous = controlOverrides[profile] || {};
+  controlOverrides[profile] = {
+    ...previous,
+    ...patch,
+    ...(patch.buttonLayout ? {
+      buttonLayout: {
+        ...(profiles[profile].buttonLayout || {}),
+        ...(previous.buttonLayout || {}),
+        ...patch.buttonLayout
+      }
+    } : {})
+  };
   try { localStorage.setItem(CONTROL_KEY, JSON.stringify(controlOverrides)); } catch { /* In-memory override remains active. */ }
   if (profile === activeProfile) applyDeviceProfile(profile);
   return true;
