@@ -8,6 +8,7 @@ export const DebugBirdPlayerController = {
     this.keys = new Set();
     this.buttons = new Set();
     this.pointer = null;
+    this.pointerTarget = null;
     this.yaw = camera.rotation.y;
     this.pitch = camera.rotation.x;
     this.speed = 18;
@@ -28,7 +29,7 @@ export const DebugBirdPlayerController = {
     this.onKeyDown = (event) => {
       if (!this.active) return;
       const key = event.key.toLowerCase();
-      if (["w", "a", "s", "d", "q", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
+      if (["w", "a", "s", "d", "q", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift"].includes(key)) {
         event.preventDefault();
         this.keys.add(key);
       }
@@ -38,7 +39,8 @@ export const DebugBirdPlayerController = {
     this.onPointerDown = (event) => {
       if (!this.active || event.target.closest?.("button")) return;
       this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      this.canvas.setPointerCapture?.(event.pointerId);
+      this.pointerTarget = event.target;
+      this.pointerTarget.setPointerCapture?.(event.pointerId);
     };
     this.onPointerMove = (event) => {
       if (!this.active || !this.pointer || event.pointerId !== this.pointer.id) return;
@@ -48,10 +50,10 @@ export const DebugBirdPlayerController = {
       this.pointer.y = event.clientY;
       this.yaw -= dx * this.lookSensitivity;
       this.pitch = Math.max(-1.52, Math.min(1.52, this.pitch - dy * this.lookSensitivity));
-      this.#applyRotation();
+      this.applyRotation();
     };
     this.onPointerUp = (event) => {
-      if (this.pointer?.id === event.pointerId) this.pointer = null;
+      if (this.pointer?.id === event.pointerId) { this.pointer = null; this.pointerTarget = null; }
     };
     this.onTouchDown = (event) => {
       const button = event.target.closest?.("[data-move]");
@@ -81,7 +83,7 @@ export const DebugBirdPlayerController = {
     this.#applyRotation();
   },
 
-  #applyRotation() {
+  applyRotation() {
     this.camera.rotation.order = "YXZ";
     this.camera.rotation.y = this.yaw;
     this.camera.rotation.x = this.pitch;
