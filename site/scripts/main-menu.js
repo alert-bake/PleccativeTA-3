@@ -50,7 +50,7 @@ function applyDeviceProfile(profile, { requestLock = false } = {}) {
   const controls = resolveControls(profile);
   document.documentElement.dataset.inputMode = controls.input;
   document.documentElement.dataset.controlScale = controls.scale;
-  touchControls.hidden = controls.input !== "touch";
+  touchControls.hidden = controls.input !== "touch" || !document.body.classList.contains("is-playing");
   for (const button of document.querySelectorAll("[data-device-profile]")) {
     button.setAttribute("aria-pressed", String(button.dataset.deviceProfile === profile));
   }
@@ -79,6 +79,7 @@ $("#play-button").addEventListener("click", () => {
   settingsOverlay.hidden = true;
   menuShell.hidden = true;
   $("#exit-game-button").hidden = false;
+  touchControls.hidden = resolveControls(activeProfile).input !== "touch";
   document.body.classList.add("is-playing");
   window.dispatchEvent(new CustomEvent("pleccative:game-start"));
 });
@@ -87,6 +88,7 @@ $("#exit-game-button").addEventListener("click", () => {
   document.body.classList.remove("is-playing");
   menuShell.hidden = false;
   $("#exit-game-button").hidden = true;
+  touchControls.hidden = true;
 });
 $("#settings-button").addEventListener("click", () => {
   settingsOverlay.hidden = false;
