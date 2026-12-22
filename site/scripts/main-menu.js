@@ -76,6 +76,7 @@ function setControlOverride(profile, patch) {
 }
 
 $("#play-button").addEventListener("click", () => {
+  applyDeviceProfile(activeProfile, { requestLock: true });
   settingsOverlay.hidden = true;
   menuShell.hidden = true;
   $("#exit-game-button").hidden = false;
