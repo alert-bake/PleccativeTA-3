@@ -4,7 +4,7 @@ export const DebugBirdPlayerController = {
 
   initialize({ camera }) {
     this.camera = camera;
-    this.active = false;
+    this.active = document.body.classList.contains("is-playing");
     this.keys = new Set();
     this.buttons = new Set();
     this.pointer = null;
